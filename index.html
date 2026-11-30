@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oprema za trening</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Oprema za trening</h1>
+
+        <div id="hint" class="hint">
+            <p class="hint-text">Savjet: tipka Esc u polju za pretragu briše upisani pojam.</p>
+            <button id="hint-close" type="button" class="btn btn-secondary">Zatvori</button>
+        </div>
+
+        <form id="add-form" novalidate class="card form">
+            <h2>Nova oprema</h2>
+
+            <div class="field">
+                <label for="name">Naziv</label>
+                <input id="name" name="name" type="text" required minlength="2">
+                <p id="name-error" class="error-msg"></p>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="category">Kategorija</label>
+                    <select id="category" name="category" required>
+                        <option value="">Odaberi kategoriju</option>
+                        <option value="utezi">utezi</option>
+                        <option value="kardio">kardio</option>
+                        <option value="dodaci">dodaci</option>
+                        <option value="odjeća">odjeća</option>
+                    </select>
+                    <p id="category-error" class="error-msg"></p>
+                </div>
+
+                <div class="field">
+                    <label for="weightKg">Masa (kg)</label>
+                    <input id="weightKg" name="weightKg" type="number" required min="0.1" max="300" step="0.1">
+                    <p id="weightKg-error" class="error-msg"></p>
+                </div>
+            </div>
+
+            <label class="checkbox-row">
+                <input id="packed" name="packed" type="checkbox">
+                Već spakirano
+            </label>
+
+            <button type="submit" class="btn btn-primary">Dodaj</button>
+            <p id="message" aria-live="polite" class="status-msg"></p>
+        </form>
+
+        <section aria-label="Pretraga, kategorija i sortiranje" class="card controls">
+            <div class="field">
+                <label for="search">Pretraga po nazivu</label>
+                <input id="search" type="search" placeholder="Upiši naziv...">
+            </div>
+
+            <div class="field">
+                <label for="filter-category">Kategorija</label>
+                <select id="filter-category">
+                    <option value="sve">Sve kategorije</option>
+                    <option value="utezi">utezi</option>
+                    <option value="kardio">kardio</option>
+                    <option value="dodaci">dodaci</option>
+                    <option value="odjeća">odjeća</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="sort-by">Sortiraj</label>
+                <select id="sort-by">
+                    <option value="name-asc">Naziv (A–Ž)</option>
+                    <option value="name-desc">Naziv (Ž–A)</option>
+                    <option value="weight-asc">Masa (najmanja prvo)</option>
+                    <option value="weight-desc">Masa (najveća prvo)</option>
+                </select>
+            </div>
+        </section>
+
+        <p id="counter" class="counter"></p>
+
+        <ul id="list" class="list"></ul>
+
+        <p id="empty" hidden class="empty">Nema opreme koja odgovara odabiru.</p>
+
+    </main>
+
+</body>
+</html>
